@@ -6,6 +6,7 @@ import {
   Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Paper, Typography, TextField, Switch, Divider, Tooltip,
   Select, MenuItem, Table, TableBody, TableCell, TableHead, TableRow, Tabs, Tab, useMediaQuery,
 } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
 import ClearIcon from "@mui/icons-material/Clear";
 import ShortcutField from "./ShortcutField";
 import ShortcutProfileDialog from "./ShortcutProfileDialog";
@@ -55,6 +56,28 @@ function Row({ label, children }: { label: React.ReactNode; children: React.Reac
       <Typography component="span" variant="body2" sx={{ flex: 1, color: "text.primary" }}>{label}</Typography>
       {children}
     </Box>
+  );
+}
+
+/** Keeps the typed text until it is in range, so "0.5" can be typed through "0". */
+function SpeedValueField({ value, min, max, onCommit, sx }: {
+  value: number;
+  min: number;
+  max: number;
+  onCommit: (n: number) => void;
+  sx: SxProps<Theme>;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <TextField type="number" size="small" value={draft ?? value}
+      onChange={e => {
+        setDraft(e.target.value);
+        const n = Number(e.target.value);
+        if (n >= min && n <= max) onCommit(n);
+      }}
+      onBlur={() => setDraft(null)}
+      sx={sx}
+      slotProps={{ htmlInput: { min, max, step: 0.1 } }} />
   );
 }
 
@@ -165,21 +188,26 @@ export default function SettingsManager() {
     const raw = profile ? (pinned ?? current[key]) : current[key];
     const shown = typeof raw === "number" ? raw : fallback;
     const input = (
-      <TextField type="number" size="small" value={shown}
-        onChange={e => {
-          const n = Number(e.target.value);
+      <SpeedValueField value={shown} min={min} max={max}
+        onCommit={n => {
           if (!profile) {
-            void set(key, n || fallback);
+            void set(key, n);
             return;
           }
-          if (!Number.isFinite(n) || n < min || n > max) return;
           void persistProfiles(
             upsertProfile(profiles, { ...profile, values: { ...profile.values, [key]: n } }),
             profile.id,
           );
         }}
-        sx={{ width: 80, ...(inheriting ? { "& .MuiInputBase-input": { color: "text.disabled" } } : {}) }}
-        slotProps={{ htmlInput: { min, max, step: 0.1 } }} />
+        sx={{
+          width: 80,
+          ...(inheriting ? {
+            "& .MuiInputBase-input": { color: "text.disabled" },
+            // Inheriting from the global config: dashed outline instead of an
+            // extra "inherited" caption.
+            "& .MuiOutlinedInput-notchedOutline": { borderStyle: "dashed" },
+          } : {}),
+        }} />
     );
     return (
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
@@ -192,11 +220,6 @@ export default function SettingsManager() {
           }}>
             <ClearIcon sx={{ fontSize: "1rem", color: "text.secondary" }} />
           </IconButton>
-        )}
-        {inheriting && (
-          <Typography variant="caption" color="text.disabled" sx={{ whiteSpace: "nowrap" }}>
-            {t("shortcut.inherited")}
-          </Typography>
         )}
       </Box>
     );
@@ -218,7 +241,10 @@ export default function SettingsManager() {
     return (
       <TableCell sx={{ border: "none" }}>
         {unique.length === 0 ? label : (
-          <Tooltip title={t("settings.profileOverridden", { names: unique.join(profileNameSep) })}>
+          <Tooltip
+            title={t("settings.profileOverridden", { names: unique.join(profileNameSep) })}
+            slotProps={{ transition: { timeout: 0 } }}
+          >
             <Box component="span" sx={{
               cursor: "help",
               textDecoration: "underline dotted",
