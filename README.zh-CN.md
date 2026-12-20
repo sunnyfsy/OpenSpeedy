@@ -80,7 +80,8 @@
   <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.nl-NL.md">Nederlands</a> |
   <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.hi-IN.md">हिन्दी</a> |
   <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.zh-TW.md">繁體中文</a> |
-  <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.md">简体中文</a>
+  <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.md">简体中文</a> |
+  <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.ar-EG.md">العربية</a>
 </p>
 
 
@@ -105,7 +106,10 @@ openspeedy
 
 📥 **方式2: 手动下载**
 
-访问 [安装页面](https://github.com/game1024/OpenSpeedy/releases) 下载最新版本
+访问 [安装页面](https://github.com/game1024/OpenSpeedy/releases) 下载最新版本：
+
+- 文件名**不带 `arm64`**：普通版（Windows x64，Intel/AMD）
+- 文件名**带 `arm64`**：ARM 版（Windows on ARM）
 
 
 🎮 **方式3: Steam（可选）**

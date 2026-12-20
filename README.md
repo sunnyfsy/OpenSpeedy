@@ -80,7 +80,8 @@
   <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.nl-NL.md">Nederlands</a> |
   <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.hi-IN.md">हिन्दी</a> |
   <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.zh-TW.md">繁體中文</a> |
-  <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.zh-CN.md">简体中文</a>
+  <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.zh-CN.md">简体中文</a> |
+  <a href="https://github.com/game1024/OpenSpeedy/blob/master/README.ar-EG.md">العربية</a>
 </p>
 
 
@@ -105,7 +106,10 @@ openspeedy
 
 📥 **Method 2: Manual Download**
 
-Visit the [Releases page](https://github.com/game1024/OpenSpeedy/releases) to download the latest version.
+Visit the [Releases page](https://github.com/game1024/OpenSpeedy/releases) to download the latest version:
+
+- File name **without `arm64`**: standard version (Windows x64, Intel/AMD)
+- File name **with `arm64`**: ARM version (Windows on ARM)
 
 
 🎮 **Method 3: Steam (Optional)**
